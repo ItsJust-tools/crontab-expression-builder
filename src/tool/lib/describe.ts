@@ -1,9 +1,4 @@
-import {
-  DAY_NAMES,
-  FIELD_RANGES,
-  MONTH_NAMES,
-  type CronState,
-} from '../types';
+import { DAY_NAMES, FIELD_RANGES, MONTH_NAMES, type CronState } from '../types';
 import { expandField } from '../tool-definition';
 
 function joinList(items: string[]): string {
@@ -55,7 +50,11 @@ function describeTime(state: CronState): string {
     if (/^\*\/(\d+)$/.test(minute)) {
       const step = Number(minute.slice(2));
       // Pure frequency descriptions never carry a date suffix.
-      if (state.dayOfMonth.trim() === '*' && state.month.trim() === '*' && state.dayOfWeek.trim() === '*') {
+      if (
+        state.dayOfMonth.trim() === '*' &&
+        state.month.trim() === '*' &&
+        state.dayOfWeek.trim() === '*'
+      ) {
         return `Every ${step} minutes`;
       }
       return `Every ${step} minutes`; // phrasing stays frequency-first

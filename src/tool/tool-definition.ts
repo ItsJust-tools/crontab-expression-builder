@@ -83,8 +83,7 @@ export function validateField(name: CronFieldName, raw: string): ValidationIssue
 /** Calendar-aware validation: catches impossible dates such as Feb 30. */
 export function validateCalendar(state: CronState): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  const usesExplicitDays =
-    state.dayOfMonth.trim() !== '*' && state.dayOfWeek.trim() !== '*';
+  const usesExplicitDays = state.dayOfMonth.trim() !== '*' && state.dayOfWeek.trim() !== '*';
 
   if (state.dayOfMonth.trim() !== '*') {
     // Probe every enabled month: the max requested day must exist in at least one,
@@ -96,11 +95,10 @@ export function validateCalendar(state: CronState): ValidationIssue[] {
     }
     if (maxDay !== null) {
       const impossible = enabledMonths.filter(
-        (month) => maxDay > new Date(2021, month, 0).getDate(),
+        (month) => maxDay > new Date(2021, month, 0).getDate()
       );
       // Feb 29 is valid cron (leap-year-only schedule); do not flag it.
-      const februaryOnly29 =
-        maxDay === 29 && impossible.length === 1 && impossible[0] === 2;
+      const februaryOnly29 = maxDay === 29 && impossible.length === 1 && impossible[0] === 2;
       if (impossible.length > 0 && !februaryOnly29) {
         const month = impossible[0] ?? 1;
         const daysInMonth = new Date(2021, month, 0).getDate();
@@ -205,7 +203,14 @@ class CronMatcher {
     let month: string;
     let dow: string;
     if (parts.length === 6) {
-      [sec, minute, hour, dom, month, dow] = parts as [string, string, string, string, string, string];
+      [sec, minute, hour, dom, month, dow] = parts as [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+      ];
     } else {
       [minute, hour, dom, month, dow] = parts as [string, string, string, string, string];
     }
