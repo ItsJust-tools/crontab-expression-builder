@@ -107,7 +107,8 @@ describe('app and seo', () => {
       success: false,
       error: 'Invalid data format: expected a JSON object',
     });
-    const exporters = (cronTool as { exporters?: Array<{ loader: ExporterLoader }> }).exporters ?? [];
+    const exporters =
+      (cronTool as { exporters?: Array<{ loader: ExporterLoader }> }).exporters ?? [];
     expect(exporters).toHaveLength(5);
     const first = exporters[0];
     expect(first).toBeDefined();
