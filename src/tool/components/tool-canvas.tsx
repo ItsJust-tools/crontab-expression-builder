@@ -3,13 +3,7 @@
 import { useMemo } from 'react';
 import { buildExpression, nextRuns, validateState } from '../tool-definition';
 import { describeSchedule } from '../lib/describe';
-import {
-  DAY_NAMES,
-  FIELD_RANGES,
-  MONTH_NAMES,
-  type CronFieldName,
-  type CronState,
-} from '../types';
+import { DAY_NAMES, FIELD_RANGES, MONTH_NAMES, type CronFieldName, type CronState } from '../types';
 
 export interface ToolCanvasProps {
   canvasRef?: React.RefObject<HTMLDivElement | null>;
@@ -42,14 +36,24 @@ export function ToolCanvas({ canvasRef, state, onChange }: ToolCanvasProps) {
   };
 
   return (
-    <div ref={canvasRef} className="cron-canvas" role="application" aria-label="Cron builder canvas">
+    <div
+      ref={canvasRef}
+      className="cron-canvas"
+      role="application"
+      aria-label="Cron builder canvas"
+    >
       <div className="cron-grid">
         {state.useSeconds && (
           <FieldEditor field="seconds" value={state.seconds} state={state} onChange={onChange} />
         )}
         <FieldEditor field="minute" value={state.minute} state={state} onChange={onChange} />
         <FieldEditor field="hour" value={state.hour} state={state} onChange={onChange} />
-        <FieldEditor field="dayOfMonth" value={state.dayOfMonth} state={state} onChange={onChange} />
+        <FieldEditor
+          field="dayOfMonth"
+          value={state.dayOfMonth}
+          state={state}
+          onChange={onChange}
+        />
         <FieldEditor field="month" value={state.month} state={state} onChange={onChange} />
         <FieldEditor field="dayOfWeek" value={state.dayOfWeek} state={state} onChange={onChange} />
 
@@ -59,24 +63,35 @@ export function ToolCanvas({ canvasRef, state, onChange }: ToolCanvasProps) {
               type="checkbox"
               checked={state.useSeconds}
               onChange={(e) => onChange({ ...state, useSeconds: e.target.checked })}
-            />
-            {' '}Include seconds (6-field)
+            />{' '}
+            Include seconds (6-field)
           </label>
         </div>
       </div>
 
       <section className="cron-result" aria-label="Generated expression">
         <div className="cron-expression-row">
-          <code className="cron-expression" data-testid="cron-expression">{expression}</code>
-          <button type="button" className="toolbar-btn" onClick={copyExpression} aria-label="Copy expression">
+          <code className="cron-expression" data-testid="cron-expression">
+            {expression}
+          </code>
+          <button
+            type="button"
+            className="toolbar-btn"
+            onClick={copyExpression}
+            aria-label="Copy expression"
+          >
             Copy
           </button>
         </div>
-        <p className="cron-description" data-testid="cron-description">{description}</p>
+        <p className="cron-description" data-testid="cron-description">
+          {description}
+        </p>
         {issues.length > 0 && (
           <ul className="cron-issues" aria-label="Validation warnings">
             {issues.map((issue, i) => (
-              <li key={i} role="alert" className="cron-issue">{issue.message}</li>
+              <li key={i} role="alert" className="cron-issue">
+                {issue.message}
+              </li>
             ))}
           </ul>
         )}
@@ -120,7 +135,11 @@ function FieldEditor({
         spellCheck={false}
       />
       <div className="cron-chips">
-        <button type="button" className="cron-chip" onClick={() => onChange({ ...state, [field]: '*' })}>
+        <button
+          type="button"
+          className="cron-chip"
+          onClick={() => onChange({ ...state, [field]: '*' })}
+        >
           Any
         </button>
         <button
@@ -168,7 +187,7 @@ function onChipClick(
   state: CronState,
   onChange: (state: CronState) => void,
   field: CronFieldName,
-  opt: ChipOption,
+  opt: ChipOption
 ): void {
   if (field === 'hour' && opt.value >= 0 && opt.value <= 23) {
     onChange({ ...state, hour: String(opt.value) });
