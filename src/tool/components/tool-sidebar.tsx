@@ -23,7 +23,9 @@ export function ToolSidebar({ state }: ToolSidebarProps) {
     <div className="notepad-sidebar cron-sidebar">
       <div className="sidebar-section">
         <h3>Expression</h3>
-        <p className="cron-sidebar-expression" data-testid="sidebar-expression">{expression}</p>
+        <p className="cron-sidebar-expression" data-testid="sidebar-expression">
+          {expression}
+        </p>
         <p>{description}</p>
         <p className="cron-sidebar-mode">
           {fieldCount}-field mode {state.useSeconds ? '(seconds included)' : '(minutes precision)'}

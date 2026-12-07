@@ -241,7 +241,7 @@ describe('describeSchedule', () => {
   });
 
   it('describes every minute', () => {
-    const state = { ...initialState, minute: '*', hour: '*'};
+    const state = { ...initialState, minute: '*', hour: '*' };
     expect(describeSchedule(state)).toBe('Every minute');
   });
 
