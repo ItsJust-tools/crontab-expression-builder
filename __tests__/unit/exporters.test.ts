@@ -57,6 +57,8 @@ describe('exporters', () => {
 
   let getContextSpy: ReturnType<typeof vi.spyOn>;
   let canvasToBlobSpy: ReturnType<typeof vi.spyOn>;
+  let urlCreateSpy: ReturnType<typeof vi.spyOn>;
+  let urlRevokeSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     toBlobMock.mockReset();
@@ -67,12 +69,18 @@ describe('exporters', () => {
     canvasToBlobSpy = vi
       .spyOn(HTMLCanvasElement.prototype, 'toBlob')
       .mockImplementation((cb) => cb(new Blob(['fake'], { type: 'image/png' })));
+    // jsdom never implements Object URLs; stub them so `img.src = URL.createObjectURL(...)`
+    // resolves to a real value and the (mocked) Image `src` setter can fire `onload`.
+    urlCreateSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:fake-object-url');
+    urlRevokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
     document.body.innerHTML = '';
     getContextSpy?.mockRestore();
     canvasToBlobSpy?.mockRestore();
+    urlCreateSpy?.mockRestore();
+    urlRevokeSpy?.mockRestore();
     vi.restoreAllMocks();
   });
 
